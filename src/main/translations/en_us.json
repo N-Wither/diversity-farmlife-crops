@@ -1,3 +1,6 @@
 {
-  "itemGroup.farmlifecrops": "FarmLife Crops"
+  "itemGroup.farmlifecrops": "FarmLife Crops",
+  "block.farmlifecrops.grape_trellis": "Grape Trellis",
+  "tooltip.farmlifecrops.grape_trellis.plant": "Right-click with grapes to plant a vine underneath.",
+  "tooltip.farmlifecrops.grape_trellis.cut": "Right-click with shears to cut the vine."
 }

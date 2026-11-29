@@ -1,11 +1,25 @@
 {
   "values": [
+    "farmlifecrops:rice",
+    "farmlifecrops:rice_top",
     "farmlifecrops:cabbage",
     "farmlifecrops:red_cabbage",
     "farmlifecrops:cauliflower",
     "farmlifecrops:broccoli",
     "farmlifecrops:tomato",
     "farmlifecrops:garlic",
-    "farmlifecrops:corn"
+    "farmlifecrops:corn",
+    "farmlifecrops:sweet_pepper",
+    "farmlifecrops:chilli_pepper",
+    "farmlifecrops:eggplant",
+    "farmlifecrops:onion",
+    "farmlifecrops:green_pea",
+    "farmlifecrops:parsnip",
+    "farmlifecrops:radish",
+    "farmlifecrops:turnip",
+    "farmlifecrops:ginger",
+    "farmlifecrops:leek",
+    "farmlifecrops:lettuce",
+    "farmlifecrops:strawberry"
   ]
 }

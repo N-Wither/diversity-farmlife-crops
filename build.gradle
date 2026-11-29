@@ -159,7 +159,7 @@ configurations {
 
 dependencies {
 
-    implementation 'net.aquiferic.diversitycore:diversitycore:0.1.8'
+    implementation 'net.aquiferic.diversitycore:diversitycore:0.1.10'
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {

@@ -15,11 +15,13 @@ public final class ModRegistries {
     public static void register(IEventBus bus) {
         // Load all declarations before binding the content registry.
         ModItems.init();
+        ModTags.init();
         ModCrops.init();
         ModCreativeTabs.init();
         ModRecipes.init();
         RECIPES.freeze();
         CONTENT.register(bus);
+        ModBlocks.register(bus);
         ModCreativeTabs.TABS.register(bus);
     }
 }

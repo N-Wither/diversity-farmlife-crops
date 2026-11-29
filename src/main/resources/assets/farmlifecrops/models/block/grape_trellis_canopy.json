@@ -1,0 +1,34 @@
+{
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "farmlifecrops:block/grape_vines_plant",
+    "body": "farmlifecrops:block/grape_vines_plant"
+  },
+  "elements": [
+    {
+      "from": [0, 7.02, 0],
+      "to": [16, 7.02, 16],
+      "faces": { "up": { "uv": [0, 0, 16, 16], "texture": "#body", "rotation": 90 } }
+    },
+    {
+      "from": [0, 0, -0.02],
+      "to": [16, 7, -0.02],
+      "faces": { "north": { "uv": [0, 0, 16, 7], "texture": "#body", "cullface": "north" } }
+    },
+    {
+      "from": [16.02, 0, 0],
+      "to": [16.02, 7, 16],
+      "faces": { "east": { "uv": [0, 0, 16, 7], "texture": "#body", "cullface": "east" } }
+    },
+    {
+      "from": [0, 0, 16.02],
+      "to": [16, 7, 16.02],
+      "faces": { "south": { "uv": [0, 0, 16, 7], "texture": "#body", "cullface": "south" } }
+    },
+    {
+      "from": [-0.02, 0, 0],
+      "to": [-0.02, 7, 16],
+      "faces": { "west": { "uv": [0, 0, 16, 7], "texture": "#body", "cullface": "west" } }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "multipart": [
+    { "when": { "facing": "north" }, "apply": { "model": "farmlifecrops:block/grape_trellis", "y": 180 } },
+    { "when": { "facing": "east" }, "apply": { "model": "farmlifecrops:block/grape_trellis", "y": 270 } },
+    { "when": { "facing": "south" }, "apply": { "model": "farmlifecrops:block/grape_trellis" } },
+    { "when": { "facing": "west" }, "apply": { "model": "farmlifecrops:block/grape_trellis", "y": 90 } },
+    { "when": { "attached": "true" }, "apply": { "model": "farmlifecrops:block/grape_trellis_vines" } },
+    { "when": { "attached": "true", "facing": "north|south" }, "apply": { "model": "farmlifecrops:block/grape_trellis_canopy" } },
+    { "when": { "attached": "true", "facing": "east|west" }, "apply": { "model": "farmlifecrops:block/grape_trellis_canopy", "y": 90 } }
+  ]
+}

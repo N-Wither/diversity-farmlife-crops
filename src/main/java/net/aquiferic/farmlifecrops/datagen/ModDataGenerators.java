@@ -33,13 +33,14 @@ public final class ModDataGenerators {
         event.addProvider(new ModItemTagsProvider(output, content, event.getWorldLookupProvider()));
         event.addProvider(new ModRecipeProvider(output, ModRegistries.RECIPES, event.getWorldLookupProvider(), event.getReloadableLookupProvider()));
 
-        var translations = TranslationSources.read(Path.of(System.getProperty(
-                "farmlifecrops.translationSources", "src/main/translations")));
+        var translations = TranslationSources.read(Path.of(System.getProperty("farmlifecrops.translationSources", "src/main/translations")));
         var locales = new TreeSet<String>(translations.keySet());
         content.itemDefinitions().forEach(definition -> locales.addAll(definition.names().keySet()));
         content.blockDefinitions().forEach(definition -> locales.addAll(definition.names().keySet()));
         content.cropDefinitions().forEach(definition -> locales.addAll(definition.names().keySet()));
         content.simpleCropDefinitions().forEach(definition -> locales.addAll(definition.names().keySet()));
+        content.berryBushDefinitions().forEach(definition -> locales.addAll(definition.names().keySet()));
+        content.hangingVineDefinitions().forEach(definition -> locales.addAll(definition.names().keySet()));
         content.validateCropSeeds();
         locales.forEach(locale -> event.addProvider(new ModLanguageProvider(
                 output, content, locale, translations.getOrDefault(locale, Map.of()))));

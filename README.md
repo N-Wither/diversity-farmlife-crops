@@ -9,6 +9,8 @@ I want to collect a full set of different crops in my modpack but ended with tom
 
 Part of Diversity Mods & FarmLife Series.
 
+**NOTE**: This mod includes crops, seeds and blocks used to grow them. Cooked crops and other foods will be introduced in another mod.
+
 ## Development
 
 Run `.\gradlew.bat runData` after changing content declarations or translations,

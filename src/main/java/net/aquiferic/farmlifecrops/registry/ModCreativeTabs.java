@@ -15,7 +15,10 @@ public final class ModCreativeTabs {
             CreativeModeTab.builder()
                     .title(Component.translatable("itemGroup.farmlifecrops"))
                     .icon(() -> ModItems.CABBAGE.get().getDefaultInstance())
-                    .displayItems((parameters, output) -> ModRegistries.CONTENT.creativeItems().forEach(item -> output.accept(item.get())))
+                    .displayItems((parameters, output) -> {
+                        ModRegistries.CONTENT.creativeItems().forEach(item -> output.accept(item.get()));
+                        output.accept(ModBlocks.GRAPE_TRELLIS_ITEM.get());
+                    })
                     .build());
 
     private ModCreativeTabs() {
