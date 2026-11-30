@@ -8,7 +8,7 @@ plugins {
     id 'idea'
 }
 
-// Each source contains eight stages; infer rectangular frame dimensions from the strip direction.
+// Infer frame dimensions from the strip direction and the configured number of stages.
 abstract class SplitCropTextures extends DefaultTask {
     @InputDirectory
     @PathSensitive(PathSensitivity.RELATIVE)
@@ -83,8 +83,15 @@ def splitCropTextures = tasks.register('splitCropTextures', SplitCropTextures) {
     outputDirectory = cropResources.map { it.dir('assets/farmlifecrops/textures/block') }
 }
 sourceSets.main.resources.srcDir(cropResources)
+def fruitOverlayResources = layout.buildDirectory.dir('generated/resources/fruit-overlays')
+def splitFruitOverlayTextures = tasks.register('splitFruitOverlayTextures', SplitCropTextures) {
+    stageCount = 4
+    atlasDirectory = layout.projectDirectory.dir('src/main/resources/assets/farmlifecrops/textures/block/overlay')
+    outputDirectory = fruitOverlayResources.map { it.dir('assets/farmlifecrops/textures/block/overlay') }
+}
+sourceSets.main.resources.srcDir(fruitOverlayResources)
 tasks.named('processResources') {
-    dependsOn(splitCropTextures)
+    dependsOn(splitCropTextures, splitFruitOverlayTextures)
 }
 
 tasks.named('wrapper', Wrapper).configure {
@@ -159,7 +166,7 @@ configurations {
 
 dependencies {
 
-    implementation 'net.aquiferic.diversitycore:diversitycore:0.1.10'
+    implementation 'net.aquiferic.diversitycore:diversitycore:0.1.11'
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {

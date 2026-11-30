@@ -6,6 +6,7 @@ import java.nio.file.Path;
 import java.util.Map;
 import java.util.TreeSet;
 import net.aquiferic.diversitycore.datagen.ModBlockTagsProvider;
+import net.aquiferic.diversitycore.datagen.ModFruitTreeProvider;
 import net.aquiferic.diversitycore.datagen.ModItemTagsProvider;
 import net.aquiferic.diversitycore.datagen.ModLanguageProvider;
 import net.aquiferic.diversitycore.datagen.ModLootProvider;
@@ -30,6 +31,7 @@ public final class ModDataGenerators {
         event.addProvider(new ModModelProvider(output, content));
         event.addProvider(new ModLootProvider(output, content, event.getReloadableLookupProvider()));
         event.addProvider(new ModBlockTagsProvider(output, content, event.getWorldLookupProvider()));
+        event.addProvider(new ModFruitTreeProvider(output, content, event.getWorldLookupProvider()));
         event.addProvider(new ModItemTagsProvider(output, content, event.getWorldLookupProvider()));
         event.addProvider(new ModRecipeProvider(output, ModRegistries.RECIPES, event.getWorldLookupProvider(), event.getReloadableLookupProvider()));
 
@@ -41,6 +43,7 @@ public final class ModDataGenerators {
         content.simpleCropDefinitions().forEach(definition -> locales.addAll(definition.names().keySet()));
         content.berryBushDefinitions().forEach(definition -> locales.addAll(definition.names().keySet()));
         content.hangingVineDefinitions().forEach(definition -> locales.addAll(definition.names().keySet()));
+        content.fruitTreeDefinitions().forEach(definition -> locales.addAll(definition.names().keySet()));
         content.validateCropSeeds();
         locales.forEach(locale -> event.addProvider(new ModLanguageProvider(
                 output, content, locale, translations.getOrDefault(locale, Map.of()))));

@@ -1,0 +1,7 @@
+{
+  "type": "farmlifecrops:fruit_trees",
+  "biomes": "#c:primary_wood_type/cherry",
+  "features": [
+    "farmlifecrops:wild_cherry_tree"
+  ]
+}

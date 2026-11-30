@@ -3,6 +3,10 @@ package net.aquiferic.farmlifecrops.registry;
 import net.aquiferic.diversitycore.api.recipe.RecipeRegistry;
 import net.aquiferic.diversitycore.api.registry.ContentRegistry;
 import net.aquiferic.farmlifecrops.FarmLifeCrops;
+import net.aquiferic.farmlifecrops.worldgen.BerryBushBiomeModifier;
+import net.aquiferic.farmlifecrops.worldgen.FruitTreeBiomeModifier;
+import net.aquiferic.farmlifecrops.worldgen.FruitTreeChanceFilter;
+import net.aquiferic.farmlifecrops.worldgen.VineWorldgen;
 import net.neoforged.bus.api.IEventBus;
 
 public final class ModRegistries {
@@ -23,5 +27,9 @@ public final class ModRegistries {
         CONTENT.register(bus);
         ModBlocks.register(bus);
         ModCreativeTabs.TABS.register(bus);
+        BerryBushBiomeModifier.register(bus);
+        FruitTreeChanceFilter.register(bus);
+        FruitTreeBiomeModifier.register(bus);
+        VineWorldgen.register(bus);
     }
 }

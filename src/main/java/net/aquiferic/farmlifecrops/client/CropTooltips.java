@@ -37,8 +37,15 @@ public final class CropTooltips {
             add("Allium ampeloprasum", "leek", "leek_seeds");
             add("Vaccinium macrocarpon", "cranberry");
             add("Vitis vinifera", "grape");
-            add("Ananas comosus", "pineapple");
-            add("Cucumis sativus", "cucumber");
+            add("Ananas comosus", "pineapple", "pineapple_seeds");
+            add("Cucumis sativus", "cucumber", "cucumber_seeds");
+            add("Vanilla planifolia", "vanilla", "vanilla_vines");
+            add("Passiflora edulis", "passion_fruit", "passion_fruit_vines");
+            add("Actinidia chinensis", "kiwifruit");
+            add("Prunus avium", "cherry", "cherry_sapling");
+            add("Citrus × limon", "lemon", "lemon_sapling");
+            add("Malus domestica", "apple_sapling");
+            add("Mangifera indica", "mango", "mango_sapling");
             var trellis = ModBlocks.GRAPE_TRELLIS_ITEM.getId();
             ItemTooltips.add(trellis, Component.translatable("tooltip.farmlifecrops.grape_trellis.plant").withStyle(ChatFormatting.GRAY));
             ItemTooltips.add(trellis, Component.translatable("tooltip.farmlifecrops.grape_trellis.cut").withStyle(ChatFormatting.GRAY));

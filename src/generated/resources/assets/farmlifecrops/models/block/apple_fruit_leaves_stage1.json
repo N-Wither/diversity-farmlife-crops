@@ -1,0 +1,6 @@
+{
+  "parent": "diversitycore:block/fruit_leaves_overlay",
+  "textures": {
+    "overlay": "farmlifecrops:block/overlay/apple_stage1"
+  }
+}

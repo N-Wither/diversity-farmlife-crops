@@ -19,12 +19,18 @@
     "farmlifecrops:strawberry",
     "farmlifecrops:pineapple",
     "farmlifecrops:cucumber",
+    "farmlifecrops:rice_seeds",
     "farmlifecrops:garlic",
     "farmlifecrops:onion",
-    "farmlifecrops:rice_seeds",
-    "farmlifecrops:blueberry",
     "farmlifecrops:ginger",
     "farmlifecrops:cranberry",
-    "farmlifecrops:grape"
+    "farmlifecrops:blueberry",
+    "farmlifecrops:grape",
+    "farmlifecrops:kiwifruit",
+    "farmlifecrops:vanilla",
+    "farmlifecrops:passion_fruit",
+    "farmlifecrops:cherry",
+    "farmlifecrops:lemon",
+    "farmlifecrops:mango"
   ]
 }

@@ -1,0 +1,7 @@
+{
+  "type": "farmlifecrops:berry_bushes",
+  "biomes": "#farmlifecrops:has_wild_berry_bushes",
+  "snowy": false,
+  "blueberry": "farmlifecrops:patch_blueberry_common",
+  "cranberry": "farmlifecrops:patch_cranberry_common"
+}

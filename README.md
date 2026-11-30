@@ -3,13 +3,49 @@
 > [!IMPORTANT]
 > Requires [Diversity Core](https://github.com/n-wither/diversitycore).
 
-A mod that adds new crops to Minecraft.
+A mod that adds 25+ new crops to Minecraft.
 
-I want to collect a full set of different crops in my modpack but ended with tomatoes from 8 different mods, this is why I decided to make this mod.
+I want to collect a full set of different crops in my modpack but ended with tomatoes from 8 different mods, this is why I decided to make this mod, the one to rule them all.
 
 Part of Diversity Mods & FarmLife Series.
 
-**NOTE**: This mod includes crops, seeds and blocks used to grow them. Cooked crops and other foods will be introduced in another mod.
+**NOTE**: This mod only includes crops, seeds and blocks used to grow them. Cooked crops and other foods will be introduced in FarmLife Gourmet.
+
+## Wild Crops
+
+You can find wild crops in different biomes. From the main menu, go to
+Mods → FarmLife Crops → Config → World Generation to change the generation
+settings for all single-player worlds in this game instance.
+
+Dedicated servers use their own `config/farmlifecrops-synced.toml`. The same
+filename is kept for upgrades. To carry over a setting from a world's old
+`syncedconfig/` override, copy its value into the global configuration.
+Reopen the world or restart the server to apply changes.
+
+Vanilla and passion fruit vines grow on the sides of logs in new chunks in
+`#minecraft:is_jungle` biomes. They can also take the place of vanilla vines
+attached to those logs. A successful roll can place up to four vines per crop
+in the chunk. Grapes and kiwifruit hang below oak leaves in
+`#minecraft:is_forest` biomes. Jungle and oak saplings can also grow their
+respective vines in any biome when flowers are within two blocks horizontally
+and one block vertically of the sapling.
+
+Under `[worldgen]`, set `<crop>WildChance` for new chunks and
+`<crop>SaplingChance` for trees grown from saplings. The crop prefixes are
+`vanilla`, `passionFruit`, `grape`, and `kiwifruit`. The wild defaults per
+eligible new chunk are `0.50` for vanilla and passion fruit, and `0.25` for
+grape and kiwifruit. The sapling chance defaults to `0.05` per eligible tree
+for all four crops. Set any chance to `0.0` to disable that crop's generation
+for that source. Values accept `0.0` through `1.0`.
+
+Wild cherry trees use the `#c:primary_wood_type/cherry` biome tag and mango
+trees use `#minecraft:is_jungle`. Apple and lemon trees use
+`#farmlifecrops:has_wild_apple_and_lemon_trees`, which contains the regular
+forest biome by default. Set `appleTreeWildChance`, `cherryTreeWildChance`,
+`lemonTreeWildChance`, or `mangoTreeWildChance` under `[worldgen]` to adjust
+the chance of trying to plant each tree type in an eligible new chunk. Each
+defaults to `0.10` and accepts `0.0` through `1.0`. Set a value to `0.0` to
+disable that species' natural generation.
 
 ## Development
 

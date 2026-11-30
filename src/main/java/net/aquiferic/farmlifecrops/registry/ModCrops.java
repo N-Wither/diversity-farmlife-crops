@@ -3,14 +3,18 @@ package net.aquiferic.farmlifecrops.registry;
 import static net.aquiferic.farmlifecrops.registry.ModRegistries.CONTENT;
 
 import net.aquiferic.diversitycore.api.registry.SimpleCropEntry;
+import net.aquiferic.diversitycore.api.registry.VineEntry;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.item.Items;
 import net.aquiferic.diversitycore.api.registry.BerryBushEntry;
 import net.aquiferic.diversitycore.api.registry.CropEntry;
 import net.aquiferic.diversitycore.api.registry.CropModelType;
+import net.aquiferic.diversitycore.api.registry.FruitTreeEntry;
 import net.aquiferic.diversitycore.api.registry.HarvestMode;
 import net.aquiferic.diversitycore.api.registry.HangingVineEntry;
 import net.aquiferic.diversitycore.api.loot.CropLootTables;
+import net.minecraft.world.level.block.Blocks;
 
 public final class ModCrops {
     private static final String ANIMAL_FOODS = "c:animal_foods";
@@ -18,7 +22,11 @@ public final class ModCrops {
     private static final String PARROT_FOOD = "minecraft:parrot_food";
     private static final String VILLAGER_PICKS_UP = "minecraft:villager_picks_up";
     private static final String VILLAGER_PLANTABLE_SEEDS = "minecraft:villager_plantable_seeds";
-    private static final String[] DEFAULT_TAGS = {ANIMAL_FOODS, CHICKEN_FOOD, PARROT_FOOD, VILLAGER_PICKS_UP, VILLAGER_PLANTABLE_SEEDS};
+    private static final String FRUIT = "c:foods/fruit";
+    private static final String VEGETABLE = "c:foods/vegetable";
+    private static final String[] DEFAULT_TAGS = {
+        ANIMAL_FOODS, CHICKEN_FOOD, PARROT_FOOD, VILLAGER_PICKS_UP, VILLAGER_PLANTABLE_SEEDS, ModTags.SEED_BAG_REWARDS_ID
+    };
 
     public static final SimpleCropEntry CABBAGE = CONTENT.crops().createSimple("cabbage")
         .model(CropModelType.CROSS)
@@ -55,17 +63,6 @@ public final class ModCrops {
         .loot(CropLootTables.crop().produce(1, 3, true).seeds(1).bonusSeeds(2).build())
         .register();
 
-    public static final SimpleCropEntry GARLIC = CONTENT.crops().createSimple("garlic")
-        .displayName("Garlic")
-        .selfSeeded()
-        .produce(item -> 
-            item.displayName("Garlic")
-            .properties(p -> p.food(new FoodProperties.Builder().nutrition(1).saturationModifier(0.5f).build()))
-            .tag("c:crops/garlic", ANIMAL_FOODS, VILLAGER_PICKS_UP, VILLAGER_PLANTABLE_SEEDS)
-        )
-        .loot(CropLootTables.crop().produce(1, 2, true).seeds(1).bonusSeeds(0).build())
-        .register();
-
     public static final SimpleCropEntry CORN = CONTENT.crops().createSimple("corn")
         .model(CropModelType.CROSS)
         .textureRatio(1, 2)
@@ -99,17 +96,6 @@ public final class ModCrops {
         .seed(seed -> seed.displayName("Eggplant Seeds").tag(DEFAULT_TAGS).tag("c:seeds/eggplant", "c:seeds/aubergine"))
         .produce(ModItems.EGGPLANT)
         .loot(CropLootTables.crop().produce(1, 2, true).seeds(1).bonusSeeds(2).build())
-        .register();
-
-    public static final SimpleCropEntry ONION = CONTENT.crops().createSimple("onion")
-        .displayName("Onion")
-        .selfSeeded()
-        .produce(item -> 
-            item.displayName("Onion")
-            .properties(p -> p.food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.25f).build()))
-            .tag("c:crops/onion", ANIMAL_FOODS, VILLAGER_PICKS_UP, VILLAGER_PLANTABLE_SEEDS)
-        )
-        .loot(CropLootTables.crop().produce(1, 2, true).seeds(1).bonusSeeds(0).build())
         .register();
 
     public static final SimpleCropEntry GREEN_PEA = CONTENT.crops().createSimple("green_pea")
@@ -154,25 +140,6 @@ public final class ModCrops {
         .loot(CropLootTables.crop().produce(2, 4, true).seeds(1).bonusSeeds(2).build())
         .register();
 
-    public static final BerryBushEntry BLUEBERRY_BUSH = CONTENT.crops().createBerryBush("blueberry_bush", "blueberry")
-        .displayName("Blueberry Bush")
-        .hurtsEntity(false)
-        .berry(item -> item.displayName("Blueberry")
-                .properties(p -> p.food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.25F).build()))
-                .tag("c:crops/blueberry", "minecraft:fox_food", "c:fruits", VILLAGER_PICKS_UP))
-        .register();
-
-    public static final SimpleCropEntry GINGER = CONTENT.crops().createSimple("ginger")
-        .displayName("Ginger")
-        .selfSeeded()
-        .produce(item -> 
-            item.displayName("Ginger")
-            .properties(p -> p.food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.25f).build()))
-            .tag("c:crops/ginger", ANIMAL_FOODS, VILLAGER_PICKS_UP, VILLAGER_PLANTABLE_SEEDS)
-        )
-        .loot(CropLootTables.crop().produce(1, 3, true).seeds(1).bonusSeeds(0).build())
-        .register();
-
     public static final SimpleCropEntry LEEK = CONTENT.crops().createSimple("leek")
         .displayName("Leek")
         .seed(seed -> seed.displayName("Leek Seeds").tag(DEFAULT_TAGS).tag("c:seeds/leek"))
@@ -194,22 +161,139 @@ public final class ModCrops {
         .loot(CropLootTables.crop().produce(2, 4, true).seeds(1).bonusSeeds(2).build())
         .register();
 
+    public static final SimpleCropEntry PINEAPPLE = CONTENT.crops().createSimple("pineapple")
+        .textureRatio(1, 2)
+        .model(CropModelType.CROSS)
+        .displayName("Pineapple")
+        .seed(seed -> seed.displayName("Pineapple Shoots")
+            .tag(VILLAGER_PICKS_UP, VILLAGER_PLANTABLE_SEEDS, ModTags.SEED_BAG_REWARDS_ID, "c:seeds/pineapple"))
+        .produce(ModItems.PINEAPPLE)
+        .register();
+
+    public static final SimpleCropEntry CUCUMBER = CONTENT.crops().createSimple("cucumber")
+        .textureRatio(1, 2)
+        .displayName("Cucumber")
+        .produce(ModItems.CUCUMBER)
+        .seed(seed -> seed.displayName("Cucumber Seeds").tag(DEFAULT_TAGS).tag("c:seeds/cucumber"))
+        .loot(CropLootTables.crop().produce(2, 4, true).seeds(1).bonusSeeds(2).build())
+        .register();
+
+    public static final SimpleCropEntry GARLIC = CONTENT.crops().createSimple("garlic")
+        .displayName("Garlic")
+        .selfSeeded()
+        .produce(item -> 
+            item.displayName("Garlic")
+            .properties(p -> p.food(new FoodProperties.Builder().nutrition(1).saturationModifier(0.5f).build()))
+            .tag("c:crops/garlic", ANIMAL_FOODS, VILLAGER_PICKS_UP, VILLAGER_PLANTABLE_SEEDS, VEGETABLE)
+        )
+        .loot(CropLootTables.crop().produce(1, 2, true).seeds(1).bonusSeeds(0).build())
+        .register();
+
+    public static final SimpleCropEntry ONION = CONTENT.crops().createSimple("onion")
+        .displayName("Onion")
+        .selfSeeded()
+        .produce(item -> 
+            item.displayName("Onion")
+            .properties(p -> p.food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.25f).build()))
+            .tag("c:crops/onion", ANIMAL_FOODS, VILLAGER_PICKS_UP, VILLAGER_PLANTABLE_SEEDS, VEGETABLE)
+        )
+        .loot(CropLootTables.crop().produce(1, 2, true).seeds(1).bonusSeeds(0).build())
+        .register();
+
+    public static final SimpleCropEntry GINGER = CONTENT.crops().createSimple("ginger")
+        .displayName("Ginger")
+        .selfSeeded()
+        .produce(item -> 
+            item.displayName("Ginger")
+            .properties(p -> p.food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.25f).build()))
+            .tag("c:crops/ginger", ANIMAL_FOODS, VILLAGER_PICKS_UP, VILLAGER_PLANTABLE_SEEDS, VEGETABLE)
+        )
+        .loot(CropLootTables.crop().produce(1, 3, true).seeds(1).bonusSeeds(0).build())
+        .register();
+
     public static final BerryBushEntry CRANBERRY_BUSH = CONTENT.crops().createBerryBush("cranberry_bush", "cranberry")
         .displayName("Cranberry Bush")
         .hurtsEntity(false)
         .berry(item -> item.displayName("Cranberry")
-                .properties(p -> p.food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.25F).build()))
-                .tag("c:crops/cranberry", "minecraft:fox_food", "c:fruits", VILLAGER_PICKS_UP))
+            .properties(p -> p.food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.25F).build()))
+            .tag("c:crops/cranberry", "minecraft:fox_food", FRUIT, VILLAGER_PICKS_UP))
+        .register();
+
+    public static final BerryBushEntry BLUEBERRY_BUSH = CONTENT.crops().createBerryBush("blueberry_bush", "blueberry")
+        .displayName("Blueberry Bush")
+        .hurtsEntity(false)
+        .berry(item -> item.displayName("Blueberry")
+            .properties(p -> p.food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.25F).build()))
+            .tag("c:crops/blueberry", "minecraft:fox_food", FRUIT, VILLAGER_PICKS_UP))
         .register();
 
     public static final HangingVineEntry GRAPE_VINES = CONTENT.crops().createHangingVine("grape_vines", "grape")
         .displayName("Grape Vines")
-        .plantableOn(ModTags.GRAPE_PLANTABLE)
+        .plantableOn(ModTags.TRELLIS_PLANTABLE)
+        .trellisCanopy(ModTags.TRELLIS_SUPPORTS)
         .allowNonSturdySupport(BlockTags.LEAVES)
         .maxAge(3)
         .berry(item -> item.displayName("Grape")
-                .properties(p -> p.food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.5F).build()))
-                .tag("c:crops/grape", "c:fruits", VILLAGER_PICKS_UP))
+            .properties(p -> p.food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.5F).build()))
+            .tag("c:crops/grape", FRUIT, VILLAGER_PICKS_UP))
+        .register();
+
+    public static final HangingVineEntry KIWIFRUIT_VINES = CONTENT.crops().createHangingVine("kiwifruit_vines", "kiwifruit")
+        .displayName("Kiwifruit Vines")
+        .plantableOn(ModTags.TRELLIS_PLANTABLE)
+        .trellisCanopy(ModTags.TRELLIS_SUPPORTS)
+        .allowNonSturdySupport(BlockTags.LEAVES)
+        .maxAge(0)
+        .allowManualExtension(false)
+        .berry(item -> item.displayName("Kiwifruit")
+            .properties(p -> p.food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.5F).build()))
+            .tag("c:crops/kiwifruit", FRUIT, VILLAGER_PICKS_UP))
+        .register();
+
+    public static final VineEntry VANILLA_VINES = CONTENT.crops().createVine("vanilla_vines", "vanilla")
+        .displayName("Vanilla Vines")
+        .plantableOn(ModTags.VANILLA_PLANTABLE)
+        .berry(item -> item.displayName("Vanilla").tag("c:crops/vanilla"))
+        .register();
+
+    public static final VineEntry PASSION_FRUIT_VINES = CONTENT.crops().createVine("passion_fruit_vines", "passion_fruit")
+        .displayName("Passion Fruit Vines")
+        .plantableOn(ModTags.VANILLA_PLANTABLE)
+        .berry(item -> item.displayName("Passion Fruit").properties(p -> p.food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.5F).build())).tag("c:crops/passion_fruit", FRUIT))
+        .register();
+
+    public static final FruitTreeEntry APPLE_TREE = CONTENT.crops().createFruitTree("apple")
+        .trunk(Blocks.OAK_LOG)
+        .leaves(Blocks.OAK_LEAVES)
+        .displayName("Apple Sapling")
+        .fruit(() -> Items.APPLE)
+        .register();
+
+    public static final FruitTreeEntry CHERRY_TREE = CONTENT.crops().createFruitTree("cherry")
+        .trunk(Blocks.CHERRY_LOG)
+        .leaves(Blocks.CHERRY_LEAVES)
+        .displayName("Cherry Sapling")
+        .fruit(item -> item.displayName("Cherry")
+            .properties(p -> p.food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.25F).build()))
+            .tag("c:crops/cherry", FRUIT, VILLAGER_PICKS_UP))
+        .register();
+
+    public static final FruitTreeEntry LEMON_TREE = CONTENT.crops().createFruitTree("lemon")
+        .trunk(Blocks.OAK_LOG)
+        .leaves(Blocks.OAK_LEAVES)
+        .displayName("Lemon Sapling")
+        .fruit(item -> item.displayName("Lemon")
+            .properties(p -> p.food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.25F).build()))
+            .tag("c:crops/lemon", FRUIT, VILLAGER_PICKS_UP))
+        .register();
+
+    public static final FruitTreeEntry MANGO_TREE = CONTENT.crops().createFruitTree("mango")
+        .trunk(Blocks.JUNGLE_LOG)
+        .leaves(Blocks.JUNGLE_LEAVES)
+        .displayName("Mango Sapling")
+        .fruit(item -> item.displayName("Mango")
+            .properties(p -> p.food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.5F).build()))
+            .tag("c:crops/mango", FRUIT, VILLAGER_PICKS_UP))
         .register();
 
     private ModCrops() {

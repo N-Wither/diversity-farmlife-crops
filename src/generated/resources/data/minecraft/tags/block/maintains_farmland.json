@@ -6,19 +6,21 @@
     "farmlifecrops:cauliflower",
     "farmlifecrops:broccoli",
     "farmlifecrops:tomato",
-    "farmlifecrops:garlic",
     "farmlifecrops:corn",
     "farmlifecrops:sweet_pepper",
     "farmlifecrops:chilli_pepper",
     "farmlifecrops:eggplant",
-    "farmlifecrops:onion",
     "farmlifecrops:green_pea",
     "farmlifecrops:parsnip",
     "farmlifecrops:radish",
     "farmlifecrops:turnip",
-    "farmlifecrops:ginger",
     "farmlifecrops:leek",
     "farmlifecrops:lettuce",
-    "farmlifecrops:strawberry"
+    "farmlifecrops:strawberry",
+    "farmlifecrops:pineapple",
+    "farmlifecrops:cucumber",
+    "farmlifecrops:garlic",
+    "farmlifecrops:onion",
+    "farmlifecrops:ginger"
   ]
 }

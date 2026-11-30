@@ -1,0 +1,9 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_forest",
+  "features": [
+    "farmlifecrops:wild_grape",
+    "farmlifecrops:wild_kiwifruit"
+  ],
+  "step": "top_layer_modification"
+}

@@ -1,5 +1,6 @@
 package net.aquiferic.farmlifecrops.content.block;
 
+import net.aquiferic.diversitycore.content.block.HangingVineCanopy;
 import net.aquiferic.farmlifecrops.FarmLifeCrops;
 import net.aquiferic.farmlifecrops.registry.ModBlocks;
 import net.aquiferic.farmlifecrops.registry.ModCrops;
@@ -16,7 +17,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
@@ -26,12 +26,10 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.pattern.BlockInWorld;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.minecraft.world.ticks.ScheduledTick;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -39,32 +37,28 @@ import net.neoforged.neoforge.common.ItemAbilities;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.EventHooks;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
-import net.neoforged.neoforge.event.level.ChunkEvent;
 import net.neoforged.neoforge.event.level.block.BreakBlockEvent;
 
 @EventBusSubscriber(modid = FarmLifeCrops.MODID)
 public final class GrapeTrellisBlock extends HorizontalDirectionalBlock implements SimpleWaterloggedBlock {
-    public static final BooleanProperty ATTACHED = BlockStateProperties.ATTACHED;
     private static final VoxelShape SHAPE = Block.column(16.0, 0.0, 7.0);
 
     public GrapeTrellisBlock(Properties properties) {
         super(properties);
         registerDefaultState(defaultBlockState().setValue(FACING, Direction.NORTH)
-                .setValue(ATTACHED, false)
                 .setValue(BlockStateProperties.WATERLOGGED, false));
     }
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        return updateAttachment(defaultBlockState().setValue(FACING, context.getHorizontalDirection()),
-                context.getLevel(), context.getClickedPos())
+        return defaultBlockState().setValue(FACING, context.getHorizontalDirection())
                 .setValue(BlockStateProperties.WATERLOGGED,
                         context.getLevel().getFluidState(context.getClickedPos()).is(Fluids.WATER));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, BlockStateProperties.WATERLOGGED, ATTACHED);
+        builder.add(FACING, BlockStateProperties.WATERLOGGED);
     }
 
     @Override
@@ -84,30 +78,7 @@ public final class GrapeTrellisBlock extends HorizontalDirectionalBlock implemen
         if (state.getValue(BlockStateProperties.WATERLOGGED)) {
             ticks.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
         }
-        if (direction == Direction.DOWN) {
-            state = state.setValue(ATTACHED, neighbourState.is(ModTags.GRAPE_VINES));
-        }
         return super.updateShape(state, level, ticks, pos, direction, neighbour, neighbourState, random);
-    }
-
-    @Override
-    protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
-        super.onPlace(state, level, pos, oldState, movedByPiston);
-        if (level instanceof ServerLevel server && !oldState.is(this) && updateAttachment(state, level, pos) != state) {
-            server.scheduleTick(pos, this, 1);
-        }
-    }
-
-    @Override
-    protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-        var updated = updateAttachment(state, level, pos);
-        if (updated != state) {
-            level.setBlock(pos, updated, Block.UPDATE_CLIENTS);
-        }
-    }
-
-    private static BlockState updateAttachment(BlockState state, BlockGetter level, BlockPos pos) {
-        return state.setValue(ATTACHED, level.getBlockState(pos.below()).is(ModTags.GRAPE_VINES));
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
@@ -116,7 +87,8 @@ public final class GrapeTrellisBlock extends HorizontalDirectionalBlock implemen
         var level = event.getLevel();
         var stack = event.getItemStack();
         boolean shears = stack.canPerformAction(ItemAbilities.SHEARS_HARVEST) || stack.canPerformAction(ItemAbilities.SHEARS_DIG);
-        if (player.isSpectator() || (!shears && !stack.is(ModTags.GRAPES)) || player.getCooldowns().isOnCooldown(stack)
+        boolean kiwifruit = stack.is(ModTags.KIWIFRUIT);
+        if (player.isSpectator() || (!shears && !kiwifruit && !stack.is(ModTags.GRAPES)) || player.getCooldowns().isOnCooldown(stack)
                 || event.getUseBlock().isFalse() || event.getUseItem().isFalse()
                 || !level.getBlockState(event.getPos()).is(ModBlocks.GRAPE_TRELLIS.get())) {
             return;
@@ -125,7 +97,10 @@ public final class GrapeTrellisBlock extends HorizontalDirectionalBlock implemen
         var target = event.getPos().below();
         if (shears) {
             var vine = level.getBlockState(target);
-            if (!vine.is(ModTags.GRAPE_VINES)) return;
+            if (!vine.is(ModTags.TRELLIS_VINES)
+                    && vine.getOptionalValue(HangingVineCanopy.ATTACHED).orElse(HangingVineCanopy.NONE) == HangingVineCanopy.NONE) {
+                return;
+            }
             event.setCanceled(true);
             boolean cut = level.isClientSide() || level instanceof ServerLevel server
                     && cutVine(server, player, event.getHand(), stack, target, vine);
@@ -139,7 +114,8 @@ public final class GrapeTrellisBlock extends HorizontalDirectionalBlock implemen
         if (level.isOutsideBuildHeight(target)) return;
 
         // Keep the synthetic stack from firing the item-break event for the wrong item.
-        var plantingStack = stack.transmuteCopy(ModCrops.GRAPE_VINES.berry(), Math.max(2, stack.getCount()));
+        var crop = kiwifruit ? ModCrops.KIWIFRUIT_VINES : ModCrops.GRAPE_VINES;
+        var plantingStack = stack.transmuteCopy(crop.berry(), Math.max(2, stack.getCount()));
         plantingStack.remove(DataComponents.CONSUMABLE);
         var context = new UseOnContext(level, player, event.getHand(), plantingStack,
                 event.getHitVec().withDirection(Direction.DOWN));
@@ -174,19 +150,4 @@ public final class GrapeTrellisBlock extends HorizontalDirectionalBlock implemen
         return true;
     }
 
-    /** Updates trellises saved before they had an attached state, once their chunk can tick. */
-    @SubscribeEvent
-    public static void refreshLoadedTrellises(ChunkEvent.Load event) {
-        if (event.getLevel() instanceof ServerLevel level) {
-            var chunk = event.getChunk();
-            var trellis = ModBlocks.GRAPE_TRELLIS.get();
-            chunk.findBlocks(state -> state.is(trellis), (pos, state) -> {
-                if (updateAttachment(state, chunk, pos) != state) {
-                    // The chunk is still loading, so schedule on its own tick container.
-                    chunk.getBlockTicks().schedule(new ScheduledTick<>(trellis, pos, level.getGameTime() + 1,
-                            level.nextSubTickCount()));
-                }
-            });
-        }
-    }
 }

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "#minecraft:saplings",
+    "#c:crops/mango",
+    "#c:crops/mango"
+  ],
+  "result": {
+    "id": "farmlifecrops:mango_sapling"
+  }
+}

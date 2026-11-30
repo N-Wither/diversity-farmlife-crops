@@ -1,0 +1,9 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_jungle",
+  "features": [
+    "farmlifecrops:wild_vanilla",
+    "farmlifecrops:wild_passion_fruit"
+  ],
+  "step": "top_layer_modification"
+}
