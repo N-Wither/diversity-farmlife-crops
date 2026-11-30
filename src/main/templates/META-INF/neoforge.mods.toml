@@ -10,6 +10,11 @@ displayName="${mod_name}"
 
 authors="NWitherKawaii"
 
+iconFile = "icon.png"
+bannerFile = "banner.png"
+displayURL="https://github.com/n-wither/diversity-farmlife-crops"
+issueTrackerURL="https://github.com/n-wither/diversity-farmlife-crops/issues?q=is%3Aissue"
+
 description='''
 A mod that adds new crops to Minecraft.
 '''

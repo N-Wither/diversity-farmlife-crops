@@ -14,7 +14,7 @@ public final class ModCreativeTabs {
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> MAIN = TABS.register("main", () ->
             CreativeModeTab.builder()
                     .title(Component.translatable("itemGroup.farmlifecrops"))
-                    .icon(() -> ModItems.CABBAGE.get().getDefaultInstance())
+                    .icon(() -> ModItems.SEED_BAG.get().getDefaultInstance())
                     .displayItems((parameters, output) -> {
                         ModRegistries.CONTENT.creativeItems().forEach(item -> output.accept(item.get()));
                         output.accept(ModBlocks.GRAPE_TRELLIS_ITEM.get());
