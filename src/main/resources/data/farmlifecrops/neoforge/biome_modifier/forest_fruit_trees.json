@@ -1,6 +1,6 @@
 {
   "type": "farmlifecrops:fruit_trees",
-  "biomes": "#farmlifecrops:has_wild_apple_and_lemon_trees",
+  "biomes": "#farmlifecrops:has_temperate_trees",
   "features": [
     "farmlifecrops:wild_apple_tree",
     "farmlifecrops:wild_lemon_tree"

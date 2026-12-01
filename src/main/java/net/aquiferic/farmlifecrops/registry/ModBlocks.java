@@ -1,7 +1,9 @@
 package net.aquiferic.farmlifecrops.registry;
 
+import net.aquiferic.diversitycore.util.QS;
 import net.aquiferic.farmlifecrops.FarmLifeCrops;
 import net.aquiferic.farmlifecrops.content.block.GrapeTrellisBlock;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -20,7 +22,7 @@ public final class ModBlocks {
             "grape_trellis", GrapeTrellisBlock::new,
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS)
                     .strength(2.0F).sound(SoundType.WOOD).noOcclusion().ignitedByLava());
-    public static final DeferredItem<BlockItem> GRAPE_TRELLIS_ITEM = ITEMS.registerSimpleBlockItem(GRAPE_TRELLIS);
+    public static final DeferredItem<BlockItem> GRAPE_TRELLIS_ITEM = ITEMS.registerSimpleBlockItem(GRAPE_TRELLIS, prop -> prop.component(DataComponents.COOKING_FUEL, QS.cf(300)));
 
     private ModBlocks() {
     }

@@ -258,7 +258,7 @@ public final class ModCrops {
 
     public static final VineEntry PASSION_FRUIT_VINES = CONTENT.crops().createVine("passion_fruit_vines", "passion_fruit")
         .displayName("Passion Fruit Vines")
-        .plantableOn(ModTags.VANILLA_PLANTABLE)
+        .plantableOn(ModTags.PASSION_FRUIT_PLANTABLE)
         .berry(item -> item.displayName("Passion Fruit").properties(p -> p.food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.5F).build())).tag("c:crops/passion_fruit", FRUIT))
         .register();
 

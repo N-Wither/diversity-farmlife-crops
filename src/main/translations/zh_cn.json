@@ -24,11 +24,11 @@
     "farmlifecrops.configuration.worldgen.kiwifruit.sapling": "猕猴桃随树苗生成的概率",
     "farmlifecrops.configuration.worldgen.kiwifruit.sapling.tooltip": "橡树树苗在花附近长成时生成猕猴桃藤的概率。设为 0 可关闭。",
     "farmlifecrops.configuration.worldgen.apple_tree": "野生苹果树生成概率",
-    "farmlifecrops.configuration.worldgen.apple_tree.tooltip": "在普通森林中，每个新区块尝试生成野生苹果树的概率。设为 0 可关闭。",
+    "farmlifecrops.configuration.worldgen.apple_tree.tooltip": "在带有森林标签的群系中，每个新区块尝试生成野生苹果树的概率。设为 0 可关闭。",
     "farmlifecrops.configuration.worldgen.cherry_tree": "野生樱桃树生成概率",
     "farmlifecrops.configuration.worldgen.cherry_tree.tooltip": "在樱花树林中，每个新区块尝试生成野生樱桃树的概率。设为 0 可关闭。",
     "farmlifecrops.configuration.worldgen.lemon_tree": "野生柠檬树生成概率",
-    "farmlifecrops.configuration.worldgen.lemon_tree.tooltip": "在普通森林中，每个新区块尝试生成野生柠檬树的概率。设为 0 可关闭。",
+    "farmlifecrops.configuration.worldgen.lemon_tree.tooltip": "在带有森林标签的群系中，每个新区块尝试生成野生柠檬树的概率。设为 0 可关闭。",
     "farmlifecrops.configuration.worldgen.mango_tree": "野生芒果树生成概率",
     "farmlifecrops.configuration.worldgen.mango_tree.tooltip": "在丛林中，每个新区块尝试生成野生芒果树的概率。设为 0 可关闭。",
 

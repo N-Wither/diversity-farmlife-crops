@@ -18,11 +18,14 @@ public final class ModTags {
     public static final TagKey<Item> GRAPES = QS.itt("c:crops/grape");
     public static final TagKey<Item> KIWIFRUIT = QS.itt("c:crops/kiwifruit");
     public static final TagKey<Block> VANILLA_PLANTABLE = QS.blt("farmlifecrops:vanilla_plantable");
+    public static final TagKey<Block> PASSION_FRUIT_PLANTABLE = QS.blt("farmlifecrops:passion_fruit_plantable");
 
     public static void init() {
         var tags = ModRegistries.CONTENT.tags();
         tags.item("c:crops/rice_panicle").add(ModItems.RICE_PANICLE.getId().toString()).addOptional("farmersdelight:rice_panicle");
         tags.item("c:crops").add(ModItems.RICE_PANICLE.getId().toString());
         tags.block(VANILLA_PLANTABLE).addTag("minecraft:logs");
+        tags.block(PASSION_FRUIT_PLANTABLE).addTag("minecraft:logs");
+        tags.block("diversitycore:wrench_rotatable").add(ModBlocks.GRAPE_TRELLIS_ITEM.getId().toString());
     }
 }

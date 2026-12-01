@@ -40,8 +40,8 @@ for that source. Values accept `0.0` through `1.0`.
 
 Wild cherry trees use the `#c:primary_wood_type/cherry` biome tag and mango
 trees use `#minecraft:is_jungle`. Apple and lemon trees use
-`#farmlifecrops:has_wild_apple_and_lemon_trees`, which contains the regular
-forest biome by default. Set `appleTreeWildChance`, `cherryTreeWildChance`,
+`#farmlifecrops:has_temperate_trees`, which includes `#minecraft:is_forest`.
+Set `appleTreeWildChance`, `cherryTreeWildChance`,
 `lemonTreeWildChance`, or `mangoTreeWildChance` under `[worldgen]` to adjust
 the chance of trying to plant each tree type in an eligible new chunk. Each
 defaults to `0.10` and accepts `0.0` through `1.0`. Set a value to `0.0` to
