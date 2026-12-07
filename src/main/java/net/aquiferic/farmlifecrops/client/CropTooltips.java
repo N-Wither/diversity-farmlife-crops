@@ -46,6 +46,12 @@ public final class CropTooltips {
             add("Citrus × limon", "lemon", "lemon_sapling");
             add("Malus domestica", "apple_sapling");
             add("Mangifera indica", "mango", "mango_sapling");
+            add("Musa acuminata", "banana", "banana_sapling");
+            add("Cocos nucifera", "coconut", "coconut_sapling");
+            add("Prunus persica", "peach", "peach_sapling");
+            add("Citrus × aurantium", "orange", "orange_sapling");
+            add("Camellia sinensis", "tea_leaves", "tea_seeds");
+            add("Selenicereus undatus", "dragon_fruit", "dragon_fruit_vines");
             var trellis = ModBlocks.GRAPE_TRELLIS_ITEM.getId();
             ItemTooltips.add(trellis, Component.translatable("tooltip.farmlifecrops.grape_trellis.plant").withStyle(ChatFormatting.GRAY));
             ItemTooltips.add(trellis, Component.translatable("tooltip.farmlifecrops.grape_trellis.cut").withStyle(ChatFormatting.GRAY));

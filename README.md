@@ -22,6 +22,12 @@ filename is kept for upgrades. To carry over a setting from a world's old
 `syncedconfig/` override, copy its value into the global configuration.
 Reopen the world or restart the server to apply changes.
 
+Wild tea bushes grow in clusters of 3–6 mature bushes in new chunks in
+`#c:is_plains` and `#c:is_forest` biomes. Set `teaBushWildChance` under
+`[worldgen]` to control the chance of attempting a cluster per eligible
+chunk. It defaults to `0.05`, accepts `0.0` through `1.0`, and `0.0` disables
+wild tea bushes.
+
 Vanilla and passion fruit vines grow on the sides of logs in new chunks in
 `#minecraft:is_jungle` biomes. They can also take the place of vanilla vines
 attached to those logs. A successful roll can place up to four vines per crop
@@ -38,14 +44,19 @@ grape and kiwifruit. The sapling chance defaults to `0.05` per eligible tree
 for all four crops. Set any chance to `0.0` to disable that crop's generation
 for that source. Values accept `0.0` through `1.0`.
 
+Wild dragon fruit grows in groups of 4–12 on the sides of logs or sandstone
+blocks in new chunks in `#c:is_savanna` and `#c:is_desert` biomes. Set
+`dragonFruitWildChance` under `[worldgen]` to control the chance of attempting
+a group per eligible chunk. It defaults to `0.50`, accepts `0.0` through
+`1.0`, and `0.0` disables wild dragon fruit.
+
 Wild cherry trees use the `#c:primary_wood_type/cherry` biome tag and mango
-trees use `#minecraft:is_jungle`. Apple and lemon trees use
+trees use `#minecraft:is_jungle`. Apple, lemon, peach, and orange trees use
 `#farmlifecrops:has_temperate_trees`, which includes `#minecraft:is_forest`.
-Set `appleTreeWildChance`, `cherryTreeWildChance`,
-`lemonTreeWildChance`, or `mangoTreeWildChance` under `[worldgen]` to adjust
-the chance of trying to plant each tree type in an eligible new chunk. Each
-defaults to `0.10` and accepts `0.0` through `1.0`. Set a value to `0.0` to
-disable that species' natural generation.
+Each fruit tree has its own `<fruit>TreeWildChance` setting under `[worldgen]`.
+It defaults to `0.20` and controls the chance of attempting one placement
+for that species in an eligible new chunk. Values range from `0.0` to `1.0`.
+Set a value to `0.0` to disable that species' natural generation.
 
 ## Development
 

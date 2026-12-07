@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:block_interact",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "farmlifecrops:dragon_fruit"
+        }
+      ],
+      "rolls": 1
+    }
+  ]
+}

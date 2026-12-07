@@ -1,0 +1,16 @@
+{
+  "type": "farmlifecrops:fruit_trees",
+  "biomes": {
+    "type": "neoforge:and",
+    "values": [
+      "#c:is_beach",
+      {
+        "type": "neoforge:not",
+        "value": "#c:is_cold"
+      }
+    ]
+  },
+  "features": [
+    "farmlifecrops:wild_coconut_tree"
+  ]
+}

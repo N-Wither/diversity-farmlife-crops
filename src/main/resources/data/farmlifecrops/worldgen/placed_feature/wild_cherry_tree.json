@@ -6,10 +6,6 @@
       "tree": "cherry"
     },
     {
-      "type": "minecraft:count",
-      "count": 4
-    },
-    {
       "type": "minecraft:in_square"
     },
     {

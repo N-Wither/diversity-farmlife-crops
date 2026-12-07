@@ -19,6 +19,7 @@
     "farmlifecrops:strawberry",
     "farmlifecrops:pineapple",
     "farmlifecrops:cucumber",
+    "farmlifecrops:tea_leaves",
     "farmlifecrops:rice_seeds",
     "farmlifecrops:garlic",
     "farmlifecrops:onion",
@@ -29,8 +30,13 @@
     "farmlifecrops:kiwifruit",
     "farmlifecrops:vanilla",
     "farmlifecrops:passion_fruit",
+    "farmlifecrops:dragon_fruit",
     "farmlifecrops:cherry",
     "farmlifecrops:lemon",
-    "farmlifecrops:mango"
+    "farmlifecrops:orange",
+    "farmlifecrops:mango",
+    "farmlifecrops:banana",
+    "farmlifecrops:coconut",
+    "farmlifecrops:peach"
   ]
 }

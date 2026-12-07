@@ -1,0 +1,42 @@
+{
+  "ambientocclusion": false,
+  "elements": [
+    {
+      "faces": {
+        "north": {
+          "texture": "#vine",
+          "uv": [
+            16,
+            0,
+            0,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#vine",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      },
+      "from": [
+        0.0,
+        0.0,
+        0.8
+      ],
+      "shade_direction_override": "up",
+      "to": [
+        16.0,
+        16.0,
+        0.8
+      ]
+    }
+  ],
+  "textures": {
+    "particle": "farmlifecrops:block/dragon_fruit_vines",
+    "vine": "farmlifecrops:block/dragon_fruit_vines"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#farmlifecrops:has_wild_tea_bushes",
+  "features": [
+    "farmlifecrops:wild_tea_bush"
+  ],
+  "step": "top_layer_modification"
+}

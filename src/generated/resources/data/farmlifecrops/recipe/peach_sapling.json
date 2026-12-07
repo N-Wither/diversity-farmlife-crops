@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "#minecraft:saplings",
+    "#c:crops/peach",
+    "#c:crops/peach"
+  ],
+  "result": {
+    "id": "farmlifecrops:peach_sapling"
+  }
+}

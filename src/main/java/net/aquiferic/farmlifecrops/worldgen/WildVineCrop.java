@@ -71,13 +71,17 @@ enum WildVineCrop implements StringRepresentable {
             return null;
         }
 
-        var ripe = ripeState();
+        return findSidePlacement(level, support, random, ripeState(), allowsPosition, replaceVanillaVines);
+    }
+
+    static @Nullable Placement findSidePlacement(WorldGenLevel level, BlockPos support, RandomSource random,
+            BlockState ripe, Predicate<BlockPos> allowsPosition, boolean replaceVanillaVines) {
         for (var outward : Direction.Plane.HORIZONTAL.shuffledCopy(random)) {
-            var towardLog = outward.getOpposite();
-            if (!VineBlock.isAcceptableNeighbour(level, support, towardLog)) {
+            var towardSupport = outward.getOpposite();
+            if (!VineBlock.isAcceptableNeighbour(level, support, towardSupport)) {
                 continue;
             }
-            var face = VineBlock.getPropertyForFace(towardLog);
+            var face = VineBlock.getPropertyForFace(towardSupport);
             var state = ripe.setValue(face, true);
             var placement = placement(level, support.relative(outward), state, allowsPosition,
                     target -> target.isAir() || replaceVanillaVines && target.is(Blocks.VINE) && target.getValue(face));

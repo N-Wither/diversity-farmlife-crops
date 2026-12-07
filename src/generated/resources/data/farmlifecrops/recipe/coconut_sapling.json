@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "#minecraft:saplings",
+    "#c:crops/coconut",
+    "#c:crops/coconut"
+  ],
+  "result": {
+    "id": "farmlifecrops:coconut_sapling"
+  }
+}

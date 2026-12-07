@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "farmlifecrops:block/banana_stem",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "farmlifecrops:block/banana_stem"
+    },
+    "axis=z": {
+      "model": "farmlifecrops:block/banana_stem",
+      "x": 90
+    }
+  }
+}

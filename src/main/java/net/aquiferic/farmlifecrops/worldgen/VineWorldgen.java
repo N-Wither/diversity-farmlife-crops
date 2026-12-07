@@ -36,6 +36,7 @@ public final class VineWorldgen {
 
     public static void register(IEventBus bus) {
         FEATURES.register("wild_vine", () -> WildVineFeature.CODEC);
+        FEATURES.register("wild_dragon_fruit", () -> WildDragonFruitFeature.CODEC);
         FEATURES.register(bus);
         DECORATORS.register(bus);
     }

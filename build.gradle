@@ -166,7 +166,7 @@ configurations {
 
 dependencies {
 
-    implementation 'net.aquiferic.diversitycore:diversitycore:0.2.0'
+    implementation 'net.aquiferic.diversitycore:diversitycore:0.2.1'
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {

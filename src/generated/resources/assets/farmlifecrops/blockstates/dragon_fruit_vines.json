@@ -1,0 +1,256 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "farmlifecrops:block/dragon_fruit_vines",
+        "uvlock": true,
+        "x": 270
+      },
+      "when": {
+        "berries": "false",
+        "up": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "farmlifecrops:block/dragon_fruit_vines",
+        "uvlock": true,
+        "x": 270
+      },
+      "when": {
+        "berries": "false",
+        "east": "false",
+        "north": "false",
+        "south": "false",
+        "up": "false",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "farmlifecrops:block/dragon_fruit_vines"
+      },
+      "when": {
+        "berries": "false",
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "farmlifecrops:block/dragon_fruit_vines"
+      },
+      "when": {
+        "berries": "false",
+        "east": "false",
+        "north": "false",
+        "south": "false",
+        "up": "false",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "farmlifecrops:block/dragon_fruit_vines",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "berries": "false",
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "farmlifecrops:block/dragon_fruit_vines",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "berries": "false",
+        "east": "false",
+        "north": "false",
+        "south": "false",
+        "up": "false",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "farmlifecrops:block/dragon_fruit_vines",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "berries": "false",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "farmlifecrops:block/dragon_fruit_vines",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "berries": "false",
+        "east": "false",
+        "north": "false",
+        "south": "false",
+        "up": "false",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "farmlifecrops:block/dragon_fruit_vines",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "berries": "false",
+        "east": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "farmlifecrops:block/dragon_fruit_vines",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "berries": "false",
+        "east": "false",
+        "north": "false",
+        "south": "false",
+        "up": "false",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "farmlifecrops:block/dragon_fruit_vines_ripe",
+        "uvlock": true,
+        "x": 270
+      },
+      "when": {
+        "berries": "true",
+        "up": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "farmlifecrops:block/dragon_fruit_vines_ripe",
+        "uvlock": true,
+        "x": 270
+      },
+      "when": {
+        "berries": "true",
+        "east": "false",
+        "north": "false",
+        "south": "false",
+        "up": "false",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "farmlifecrops:block/dragon_fruit_vines_ripe"
+      },
+      "when": {
+        "berries": "true",
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "farmlifecrops:block/dragon_fruit_vines_ripe"
+      },
+      "when": {
+        "berries": "true",
+        "east": "false",
+        "north": "false",
+        "south": "false",
+        "up": "false",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "farmlifecrops:block/dragon_fruit_vines_ripe",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "berries": "true",
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "farmlifecrops:block/dragon_fruit_vines_ripe",
+        "uvlock": true,
+        "y": 180
+      },
+      "when": {
+        "berries": "true",
+        "east": "false",
+        "north": "false",
+        "south": "false",
+        "up": "false",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "farmlifecrops:block/dragon_fruit_vines_ripe",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "berries": "true",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "farmlifecrops:block/dragon_fruit_vines_ripe",
+        "uvlock": true,
+        "y": 270
+      },
+      "when": {
+        "berries": "true",
+        "east": "false",
+        "north": "false",
+        "south": "false",
+        "up": "false",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "farmlifecrops:block/dragon_fruit_vines_ripe",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "berries": "true",
+        "east": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "farmlifecrops:block/dragon_fruit_vines_ripe",
+        "uvlock": true,
+        "y": 90
+      },
+      "when": {
+        "berries": "true",
+        "east": "false",
+        "north": "false",
+        "south": "false",
+        "up": "false",
+        "west": "false"
+      }
+    }
+  ]
+}

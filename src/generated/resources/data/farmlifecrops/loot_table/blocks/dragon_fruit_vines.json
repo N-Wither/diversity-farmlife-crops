@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "farmlifecrops:dragon_fruit_vines",
+        "state": {
+          "berries": "true"
+        }
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "farmlifecrops:dragon_fruit"
+        }
+      ],
+      "rolls": 1
+    },
+    {
+      "condition": "minecraft:tool/can_shear",
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "farmlifecrops:dragon_fruit_vines"
+        }
+      ],
+      "rolls": 1
+    }
+  ]
+}

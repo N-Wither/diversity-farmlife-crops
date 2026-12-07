@@ -40,7 +40,11 @@ public record FruitTreeChanceFilter(Tree tree) implements PlacementFilter {
         APPLE("apple", WorldgenConfig.APPLE_TREE_WILD_CHANCE),
         CHERRY("cherry", WorldgenConfig.CHERRY_TREE_WILD_CHANCE),
         LEMON("lemon", WorldgenConfig.LEMON_TREE_WILD_CHANCE),
-        MANGO("mango", WorldgenConfig.MANGO_TREE_WILD_CHANCE);
+        MANGO("mango", WorldgenConfig.MANGO_TREE_WILD_CHANCE),
+        BANANA("banana", WorldgenConfig.BANANA_TREE_WILD_CHANCE),
+        COCONUT("coconut", WorldgenConfig.COCONUT_TREE_WILD_CHANCE),
+        PEACH("peach", WorldgenConfig.PEACH_TREE_WILD_CHANCE),
+        ORANGE("orange", WorldgenConfig.ORANGE_TREE_WILD_CHANCE);
 
         private final String name;
         private final ModConfigSpec.DoubleValue chance;

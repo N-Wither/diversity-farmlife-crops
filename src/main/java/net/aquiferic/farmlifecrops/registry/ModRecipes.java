@@ -31,5 +31,9 @@ public class ModRecipes {
         recipes.shapeless("cherry_sapling", "farmlifecrops:cherry_sapling").count(1).requires("#minecraft:saplings").requires("#c:crops/cherry").requires("#c:crops/cherry").register();
         recipes.shapeless("lemon_sapling", "farmlifecrops:lemon_sapling").count(1).requires("#minecraft:saplings").requires("#c:crops/lemon").requires("#c:crops/lemon").register();
         recipes.shapeless("mango_sapling", "farmlifecrops:mango_sapling").count(1).requires("#minecraft:saplings").requires("#c:crops/mango").requires("#c:crops/mango").register();
+        recipes.shapeless("banana_sapling", "farmlifecrops:banana_sapling").count(1).requires("#minecraft:saplings").requires("#c:crops/banana").requires("#c:crops/banana").register();
+        recipes.shapeless("coconut_sapling", "farmlifecrops:coconut_sapling").count(1).requires("#minecraft:saplings").requires("#c:crops/coconut").requires("#c:crops/coconut").register();
+        recipes.shapeless("peach_sapling", "farmlifecrops:peach_sapling").count(1).requires("#minecraft:saplings").requires("#c:crops/peach").requires("#c:crops/peach").register();
+        recipes.shapeless("orange_sapling", "farmlifecrops:orange_sapling").count(1).requires("#minecraft:saplings").requires("#c:crops/orange").requires("#c:crops/orange").register();
     }
 }

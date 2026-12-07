@@ -19,6 +19,7 @@ public final class ModTags {
     public static final TagKey<Item> KIWIFRUIT = QS.itt("c:crops/kiwifruit");
     public static final TagKey<Block> VANILLA_PLANTABLE = QS.blt("farmlifecrops:vanilla_plantable");
     public static final TagKey<Block> PASSION_FRUIT_PLANTABLE = QS.blt("farmlifecrops:passion_fruit_plantable");
+    public static final TagKey<Block> DRAGON_FRUIT_PLANTABLE = QS.blt("farmlifecrops:dragon_fruit_plantable");
 
     public static void init() {
         var tags = ModRegistries.CONTENT.tags();
@@ -27,5 +28,7 @@ public final class ModTags {
         tags.block(VANILLA_PLANTABLE).addTag("minecraft:logs");
         tags.block(PASSION_FRUIT_PLANTABLE).addTag("minecraft:logs");
         tags.block("diversitycore:wrench_rotatable").add(ModBlocks.GRAPE_TRELLIS_ITEM.getId().toString());
+        tags.block("minecraft:logs").add(ModBlocks.BANANA_STEM.getId().toString());
+        tags.block(DRAGON_FRUIT_PLANTABLE).addTag("minecraft:logs", "c:sandstone/blocks");
     }
 }

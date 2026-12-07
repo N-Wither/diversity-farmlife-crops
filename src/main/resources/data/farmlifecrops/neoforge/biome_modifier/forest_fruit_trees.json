@@ -3,6 +3,8 @@
   "biomes": "#farmlifecrops:has_temperate_trees",
   "features": [
     "farmlifecrops:wild_apple_tree",
-    "farmlifecrops:wild_lemon_tree"
+    "farmlifecrops:wild_lemon_tree",
+    "farmlifecrops:wild_peach_tree",
+    "farmlifecrops:wild_orange_tree"
   ]
 }

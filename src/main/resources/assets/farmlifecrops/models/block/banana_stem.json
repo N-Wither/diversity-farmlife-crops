@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "farmlifecrops:block/banana_stem",
+    "end": "farmlifecrops:block/banana_stem_bottom"
+  }
+}

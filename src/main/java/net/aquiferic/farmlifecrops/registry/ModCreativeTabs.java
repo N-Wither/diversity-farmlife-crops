@@ -18,6 +18,7 @@ public final class ModCreativeTabs {
                     .displayItems((parameters, output) -> {
                         ModRegistries.CONTENT.creativeItems().forEach(item -> output.accept(item.get()));
                         output.accept(ModBlocks.GRAPE_TRELLIS_ITEM.get());
+                        output.accept(ModBlocks.BANANA_STEM_ITEM.get());
                     })
                     .build());
 

@@ -1,0 +1,7 @@
+{
+  "type": "farmlifecrops:fruit_trees",
+  "biomes": "#minecraft:is_jungle",
+  "features": [
+    "farmlifecrops:wild_banana_tree"
+  ]
+}

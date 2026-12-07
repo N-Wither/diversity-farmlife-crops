@@ -1,0 +1,23 @@
+{
+  "neoforge:overlays": {
+    "entries": [
+      {
+        "neoforge:conditions": [
+          {
+            "type": "neoforge:mod_loaded",
+            "modid": "biomesoplenty"
+          }
+        ],
+        "directory": "biomesoplenty_compat",
+        "min_format": [
+          97,
+          1
+        ],
+        "max_format": [
+          121,
+          0
+        ]
+      }
+    ]
+  }
+}
