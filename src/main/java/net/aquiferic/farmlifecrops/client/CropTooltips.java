@@ -52,6 +52,7 @@ public final class CropTooltips {
             add("Citrus × aurantium", "orange", "orange_sapling");
             add("Camellia sinensis", "tea_leaves", "tea_seeds");
             add("Selenicereus undatus", "dragon_fruit", "dragon_fruit_vines");
+            add("Glycine max", "soybean", "edamame");
             var trellis = ModBlocks.GRAPE_TRELLIS_ITEM.getId();
             ItemTooltips.add(trellis, Component.translatable("tooltip.farmlifecrops.grape_trellis.plant").withStyle(ChatFormatting.GRAY));
             ItemTooltips.add(trellis, Component.translatable("tooltip.farmlifecrops.grape_trellis.cut").withStyle(ChatFormatting.GRAY));

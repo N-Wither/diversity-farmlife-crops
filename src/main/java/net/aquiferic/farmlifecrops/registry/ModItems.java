@@ -46,6 +46,7 @@ public final class ModItems {
     // public static final DeferredItem<Item> GRAPE         = ModCrops.GRAPE_VINES.berry();
     public static final DeferredItem<Item> PINEAPPLE     = makeCrop("pineapple", 3, 0.75, "c:crops/pineapple", FRUITS).displayName("Pineapple").register();
     public static final DeferredItem<Item> CUCUMBER      = makeCrop("cucumber", 2, 0.25, "c:crops/cucumber", VEGETABLES).displayName("Cucumber").register();
+    public static final DeferredItem<Item> EDAMAME       = makeCrop("edamame", 1, 0.25, "c:foods/edamame", VEGETABLES).displayName("Edamame").register();
     public static final DeferredItem<Item> TEA_LEAVES    = ITEMS.create("tea_leaves").displayName("Tea Leaves").tag("c:crops", "c:crops/tea").register();
     public static final DeferredItem<SeedBagItem> SEED_BAG = ITEMS.create("seed_bag", SeedBagItem::new).displayName("Seed Bag").register();
 

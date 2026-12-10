@@ -4,6 +4,8 @@ import static net.aquiferic.farmlifecrops.registry.ModRegistries.CONTENT;
 
 import net.aquiferic.diversitycore.api.registry.SimpleCropEntry;
 import net.aquiferic.diversitycore.api.registry.VineEntry;
+import net.minecraft.advancements.predicates.StatePropertiesPredicate;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Items;
@@ -25,6 +27,7 @@ import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
+import net.minecraft.world.level.storage.loot.predicates.MatchBlock;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 
 public final class ModCrops {
@@ -224,6 +227,25 @@ public final class ModCrops {
             .tag("c:crops/ginger", ANIMAL_FOODS, VILLAGER_PICKS_UP, VILLAGER_PLANTABLE_SEEDS, VEGETABLE)
         )
         .loot(CropLootTables.crop().produce(1, 3, true).seeds(1).bonusSeeds(0).build())
+        .register();
+
+    public static final SimpleCropEntry SOYBEAN = CONTENT.crops().createSimple("soybean")
+        .displayName("Soybean")
+        .selfSeeded()
+        .produce(item ->
+            item.displayName("Soybean")
+            .tag("c:crops/soybean", "c:seeds/soybean", ANIMAL_FOODS, VILLAGER_PICKS_UP, VILLAGER_PLANTABLE_SEEDS, CHICKEN_FOOD, ModTags.SEED_BAG_REWARDS_ID)
+        )
+        .loot(context -> {
+            var edamameAge = MatchBlock.blockMatches(context.registries().lookupOrThrow(Registries.BLOCK),
+                context.block(), StatePropertiesPredicate.Builder.properties()
+                    .hasProperty(context.ageProperty().orElseThrow(), 6));
+            return CropLootTables.crop().produce(1, 4, true).seeds(1).bonusSeeds(0).build().create(context)
+                .withPool(LootPool.lootPool().setRolls(ContextIntProviders.exactly(1))
+                    .when(edamameAge)
+                    .add(LootItem.lootTableItem(ModItems.EDAMAME.get())
+                        .apply(SetItemCountFunction.setCount(ContextIntProviders.between(2, 5)))));
+        })
         .register();
 
     public static final BerryBushEntry CRANBERRY_BUSH = CONTENT.crops().createBerryBush("cranberry_bush", "cranberry")

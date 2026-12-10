@@ -104,6 +104,8 @@
     "item.farmlifecrops.tea_leaves": "茶叶",
     "item.farmlifecrops.tea_seeds": "茶籽",
     "item.farmlifecrops.dragon_fruit": "火龙果",
+    "item.farmlifecrops.soybean": "大豆",
+    "item.farmlifecrops.edamame": "毛豆",
 
     "block.farmlifecrops.cabbage": "卷心菜",
     "block.farmlifecrops.tomato": "番茄",
@@ -128,6 +130,7 @@
     "block.farmlifecrops.ginger": "姜",
     "block.farmlifecrops.pineapple": "菠萝",
     "block.farmlifecrops.cucumber": "黄瓜",
+    "block.farmlifecrops.soybean": "大豆",
     "block.farmlifecrops.blueberry_bush": "蓝莓丛",
     "block.farmlifecrops.cranberry_bush": "蔓越莓丛",
     "block.farmlifecrops.tea_bush": "茶树丛",

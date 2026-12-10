@@ -22,6 +22,7 @@
     "farmlifecrops:cucumber",
     "farmlifecrops:garlic",
     "farmlifecrops:onion",
-    "farmlifecrops:ginger"
+    "farmlifecrops:ginger",
+    "farmlifecrops:soybean"
   ]
 }
