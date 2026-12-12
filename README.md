@@ -9,7 +9,7 @@ I want to collect a full set of different crops in my modpack but ended with tom
 
 Part of Diversity Mods & FarmLife Series.
 
-**NOTE**: This mod only includes crops, seeds and blocks used to grow them. Cooked crops and other foods will be introduced in FarmLife Gourmet.
+**NOTE**: This mod only includes crops, seeds and blocks used to grow them. Cooked crops and other foods are introduced in [FarmLife Gourmet](https://github.com/N-Wither/diversity-farmlife-gourmet).
 
 ## Wild Crops
 
