@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "book": "diversitycore:manual",
+  "priority": 100,
+  "stylesheet": "farmlifecrops:farming",
+  "category_files": [
+    "farming"
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "id": "farmlifecrops:farming",
+  "title": "@manual.farmlifecrops.farming",
+  "sidebar_title": "FarmLife Crops",
+  "entries": [
+    {
+      "id": "farmlifecrops:home",
+      "title": "@manual.farmlifecrops.home",
+      "pages": [{
+        "elements": [
+          {"type": "image", "reference": "farmlifecrops:textures/guidebook/banner.png", "style": {"height": 100, "text-align": "center"}},
+          {"type": "text", "text": "@manual.farmlifecrops.intro"},
+          {"type": "link", "reference": "farmlifecrops:seed_bag"},
+          {"type": "link", "reference": "farmlifecrops:wild_crops"},
+          {"type": "link", "url": "https://github.com/n-wither/diversity-farmlife-crops", "text": "@manual.farmlifecrops.github"}
+        ]
+      }]
+    },
+    {
+      "id": "farmlifecrops:seed_bag",
+      "title": "@manual.farmlifecrops.seed_bag",
+      "pages": [
+        {
+          "type": "item",
+          "reference": "farmlifecrops:seed_bag",
+          "text": "@manual.farmlifecrops.seed_bag.seed_bag_info"
+        },
+        {
+          "type": "recipe",
+          "reference": "farmlifecrops:seed_bag",
+          "text": "@manual.farmlifecrops.seed_bag.seed_bag",
+          "link": "farmlifecrops:seed_saving"
+        }
+      ]
+    },
+    {
+      "id": "farmlifecrops:wild_crops",
+      "title": "@manual.farmlifecrops.wild_crops",
+      "pages": [
+        {
+          "type": "item",
+          "reference": "farmlifecrops:garlic",
+          "text": "@manual.farmlifecrops.wild_crops.garlic_info"
+        },
+        {
+          "type": "item",
+          "reference": "farmlifecrops:edamame",
+          "text": "@manual.farmlifecrops.wild_crops.edamame_info"
+        }
+      ]
+    },
+    {
+      "id": "farmlifecrops:seed_saving",
+      "title": "@manual.farmlifecrops.seed_saving",
+      "pages": [
+        {
+          "type": "recipe",
+          "reference": "farmlifecrops:tomato_seeds",
+          "text": "@manual.farmlifecrops.seed_saving.tomato_seeds"
+        },
+        {
+          "type": "recipe",
+          "reference": "farmlifecrops:corn_kernel",
+          "text": "@manual.farmlifecrops.seed_saving.corn_kernel"
+        },
+        {
+          "type": "recipe",
+          "reference": "farmlifecrops:rice",
+          "text": "@manual.farmlifecrops.seed_saving.rice"
+        }
+      ]
+    },
+    {
+      "id": "farmlifecrops:tea_berries",
+      "title": "@manual.farmlifecrops.tea_berries",
+      "pages": [
+        {
+          "type": "item",
+          "reference": "farmlifecrops:tea_leaves",
+          "text": "@manual.farmlifecrops.tea_berries.tea_leaves_info"
+        },
+        {
+          "type": "item",
+          "reference": "farmlifecrops:blueberry",
+          "text": "@manual.farmlifecrops.tea_berries.blueberry_info"
+        }
+      ]
+    },
+    {
+      "id": "farmlifecrops:trellis",
+      "title": "@manual.farmlifecrops.trellis",
+      "pages": [
+        {
+          "type": "block",
+          "reference": "farmlifecrops:grape_trellis",
+          "text": "@manual.farmlifecrops.trellis.grape_trellis_info"
+        },
+        {
+          "type": "recipe",
+          "reference": "farmlifecrops:grape_trellis",
+          "text": "@manual.farmlifecrops.trellis.grape_trellis"
+        }
+      ]
+    },
+    {
+      "id": "farmlifecrops:vines",
+      "title": "@manual.farmlifecrops.vines",
+      "pages": [
+        {
+          "type": "item",
+          "reference": "farmlifecrops:vanilla",
+          "text": "@manual.farmlifecrops.vines.vanilla_info"
+        },
+        {
+          "type": "item",
+          "reference": "farmlifecrops:dragon_fruit",
+          "text": "@manual.farmlifecrops.vines.dragon_fruit_info"
+        }
+      ]
+    },
+    {
+      "id": "farmlifecrops:orchard",
+      "title": "@manual.farmlifecrops.orchard",
+      "pages": [
+        {
+          "type": "recipe",
+          "reference": "farmlifecrops:apple_sapling",
+          "text": "@manual.farmlifecrops.orchard.apple_sapling"
+        },
+        {
+          "type": "recipe",
+          "reference": "farmlifecrops:lemon_sapling",
+          "text": "@manual.farmlifecrops.orchard.lemon_sapling"
+        }
+      ]
+    }
+  ]
+}

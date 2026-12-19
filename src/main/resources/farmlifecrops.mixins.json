@@ -1,0 +1,6 @@
+{
+  "required": true,
+  "package": "net.aquiferic.farmlifecrops.mixin",
+  "mixins": ["CropBlockMixin", "BlockItemMixin", "SinglePoolElementMixin"],
+  "injectors": {"defaultRequire": 1}
+}

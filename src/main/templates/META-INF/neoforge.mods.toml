@@ -39,3 +39,6 @@ A mod that adds new crops to Minecraft.
     versionRange="${diversitycore_version_range}"
     ordering="AFTER"
     side="BOTH"
+
+[[mixins]]
+    config="farmlifecrops.mixins.json"

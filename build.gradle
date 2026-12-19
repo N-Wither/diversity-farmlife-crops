@@ -91,6 +91,7 @@ def splitFruitOverlayTextures = tasks.register('splitFruitOverlayTextures', Spli
 }
 sourceSets.main.resources.srcDir(fruitOverlayResources)
 tasks.named('processResources') {
+    from('src/main/resources/banner.png') { into "assets/${mod_id}/textures/guidebook" }
     dependsOn(splitCropTextures, splitFruitOverlayTextures)
 }
 
@@ -109,6 +110,10 @@ sourceSets.main.resources {
 }
 
 repositories {
+    maven {
+        url = uri(providers.gradleProperty('coreMavenRepo').getOrElse('../../diversitycore/core-26.3/repo'))
+        content { includeGroup('net.aquiferic.diversitycore') }
+    }
     mavenLocal()
 }
 
@@ -166,7 +171,7 @@ configurations {
 
 dependencies {
 
-    implementation 'net.aquiferic.diversitycore:diversitycore:0.2.1'
+    implementation "net.aquiferic.diversitycore:diversitycore:${diversitycore_version}"
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
@@ -178,7 +183,7 @@ var generateModMetadata = tasks.register("generateModMetadata", ProcessResources
             mod_name                   : mod_name,
             mod_license                : mod_license,
             mod_version                : mod_version,
-            diversitycore_version_range: diversitycore_version_range
+            diversitycore_version_range: "[${diversitycore_version},)"
     ]
     inputs.properties replaceProperties
     expand replaceProperties
